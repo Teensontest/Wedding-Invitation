@@ -1,0 +1,226 @@
+:root{
+  --bg1:#ffefef;
+  --bg2:#fff7e6;
+  --ink:#1f1f1f;
+  --muted:#555;
+  --gold:#b88a2b;
+  --card:#ffffffcc;
+  --shadow: 0 18px 45px rgba(0,0,0,.15);
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+
+body{
+  font-family: "Poppins", sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 24px;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  overflow-x:hidden;
+}
+
+.bg{
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(255,189,189,.45), transparent 45%),
+    radial-gradient(circle at 90% 80%, rgba(255,225,170,.55), transparent 45%),
+    radial-gradient(circle at 40% 70%, rgba(255,255,255,.55), transparent 55%);
+  filter: blur(0px);
+  z-index:-1;
+}
+
+.card{
+  width: min(720px, 100%);
+  background: var(--card);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 34px;
+  position: relative;
+}
+
+.top{
+  text-align:center;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed rgba(184,138,43,.35);
+}
+
+.tag{
+  display:inline-block;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  font-size: .78rem;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.names{
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  margin-bottom: 10px;
+}
+
+.names span{ color: var(--gold); padding: 0 8px; }
+
+.subtitle{
+  color: var(--muted);
+  max-width: 56ch;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.details{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 22px 0 10px;
+}
+
+.detail{
+  background: rgba(255,255,255,.65);
+  border: 1px solid rgba(184,138,43,.25);
+  border-radius: 16px;
+  padding: 14px 14px;
+  text-align:center;
+}
+
+.detail h3{
+  font-size: .95rem;
+  margin-bottom: 6px;
+  color: var(--gold);
+}
+
+.detail p{
+  font-size: .95rem;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.events{
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(184,138,43,.35);
+}
+
+.events h2,
+.countdown h2{
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;
+  text-align:center;
+  margin-bottom: 14px;
+}
+
+.event-list{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.event{
+  background: rgba(255,255,255,.65);
+  border-radius: 16px;
+  padding: 14px;
+  border: 1px solid rgba(184,138,43,.25);
+}
+
+.event h4{
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.event p{
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.countdown{
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(184,138,43,.35);
+  text-align:center;
+}
+
+.timer{
+  display:flex;
+  gap: 10px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin: 10px 0 10px;
+}
+
+.box{
+  width: 110px;
+  padding: 12px 10px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.7);
+  border: 1px solid rgba(184,138,43,.25);
+}
+
+.box span{
+  display:block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.box small{
+  color: var(--muted);
+}
+
+.note{
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.actions{
+  display:flex;
+  gap: 12px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top: 18px;
+}
+
+.btn{
+  border: 1px solid rgba(31,31,31,.2);
+  background: rgba(255,255,255,.7);
+  padding: 10px 14px;
+  border-radius: 14px;
+  cursor:pointer;
+  text-decoration:none;
+  color: var(--ink);
+  transition: transform .12s ease, box-shadow .12s ease;
+  font-weight: 600;
+}
+
+.btn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(0,0,0,.08);
+}
+
+.btn.primary{
+  background: linear-gradient(135deg, #ffd6a5, #ffb3c6);
+  border-color: rgba(184,138,43,.25);
+}
+
+.btn.ghost{
+  background: transparent;
+}
+
+.bottom{
+  text-align:center;
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+@media (max-width: 680px){
+  .card{ padding: 22px; }
+  .details{ grid-template-columns: 1fr; }
+  .event-list{ grid-template-columns: 1fr; }
+  .box{ width: 92px; }
+}
